@@ -53,12 +53,12 @@ std::unordered_map<std::string, std::string> jumpCodes = {
 	{"JMP", "111"}
 };
 
-std::string Translator::TranslateDest(std::string input)
+std::string Translator::TranslateDest(std::string input) const
 {
 	return destCodes[input];
 }
 
-std::string Translator::TranslateComp(std::string input)
+std::string Translator::TranslateComp(std::string input) const
 {
 	std::string result = "";
 
@@ -76,7 +76,7 @@ std::string Translator::TranslateComp(std::string input)
 	return result;
 }
 
-std::string Translator::TranslateJump(std::string input)
+std::string Translator::TranslateJump(std::string input) const
 {
 	return jumpCodes[input];
 }

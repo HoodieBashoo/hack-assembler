@@ -28,13 +28,13 @@ public:
 
 	bool HasMoreLines();
 	void Advance();
-	InstructionType GetInstructionType();
-	std::string ParseSymbol();
-	std::string ParseDest();
-	std::string ParseComp();
-	std::string ParseJump();
+	InstructionType GetInstructionType() const;
+	std::string ParseSymbol() const;
+	std::string ParseDest() const;
+	std::string ParseComp() const;
+	std::string ParseJump() const;
 private:
 	void CalcInstructionType();
-	bool IsValidInstruction();
-	bool IsEmptyLine(const char* s);
+	bool IsValidInstruction() const;
+	bool IsEmptyLine(const char* s) const;
 };

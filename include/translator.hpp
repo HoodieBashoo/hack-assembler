@@ -19,7 +19,7 @@ public:
 	Translator(Translator&& other) = delete;
 	Translator& operator=(Translator&& other) = delete;
 
-	std::string TranslateDest(std::string input);
-	std::string TranslateComp(std::string input);
-	std::string TranslateJump(std::string input);
+	std::string TranslateDest(std::string input) const;
+	std::string TranslateComp(std::string input) const;
+	std::string TranslateJump(std::string input) const;
 };

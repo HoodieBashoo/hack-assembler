@@ -14,7 +14,7 @@ bool Parser::HasMoreLines()
 
 void Parser::Advance()
 {
-	do 
+	do
 	{
 		std::getline(m_file, m_currentInstruction);
 	} 
@@ -23,12 +23,12 @@ void Parser::Advance()
 	CalcInstructionType();
 }
 
-InstructionType Parser::GetInstructionType()
+InstructionType Parser::GetInstructionType() const
 {
 	return m_currentInstructionType;
 }
 
-std::string Parser::ParseSymbol()
+std::string Parser::ParseSymbol() const
 {
 	switch (m_currentInstructionType)
 	{
@@ -41,7 +41,7 @@ std::string Parser::ParseSymbol()
 	}
 }
 
-std::string Parser::ParseDest()
+std::string Parser::ParseDest() const
 {
 	short endIndex = m_currentInstruction.find('=');
 	if (endIndex == std::string::npos) { return "null"; }
@@ -49,7 +49,7 @@ std::string Parser::ParseDest()
 	return m_currentInstruction.substr(0, endIndex);
 }
 
-std::string Parser::ParseComp()
+std::string Parser::ParseComp() const
 {
 	short startIndex = m_currentInstruction.find('=');
 	startIndex++;
@@ -63,7 +63,7 @@ std::string Parser::ParseComp()
 	return m_currentInstruction.substr(startIndex, substringLength);
 }
 
-std::string Parser::ParseJump()
+std::string Parser::ParseJump() const
 {
 	short startIndex = m_currentInstruction.find(';');
 	if (startIndex == std::string::npos) { return "null"; }
@@ -102,7 +102,7 @@ void Parser::CalcInstructionType()
 	}
 }
 
-bool Parser::IsValidInstruction()
+bool Parser::IsValidInstruction() const
 {
 	if (IsEmptyLine(&m_currentInstruction[0])) { return false; }
 	if (m_currentInstruction.find("//") != std::string::npos) { return false; }
@@ -110,7 +110,7 @@ bool Parser::IsValidInstruction()
 	return true;
 }
 
-bool Parser::IsEmptyLine(const char* s)
+bool Parser::IsEmptyLine(const char* s) const
 {
 	while (*s) {
 		if (!isspace(*s))
