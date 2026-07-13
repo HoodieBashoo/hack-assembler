@@ -8,6 +8,7 @@ extern std::unordered_map<std::string, std::string> compCodes0;
 extern std::unordered_map<std::string, std::string> compCodes1;
 extern std::unordered_map<std::string, std::string> jumpCodes;
 
+// TODO: Since this has no variables, it would be better as a namespace than a class
 class Translator final
 {
 public:
