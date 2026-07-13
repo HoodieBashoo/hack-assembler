@@ -30,7 +30,7 @@ std::string Parser::GetSymbol()
 	case InstructionType::A_INSTRUCTION:
 		return m_currentInstruction.substr(1);
 	case InstructionType::L_INSTRUCTION:
-		return m_currentInstruction.substr(1, m_currentInstruction.length() - 1);
+		return m_currentInstruction.substr(1, m_currentInstruction.length() - 2);
 	default:
 		return "";
 	}
