@@ -17,7 +17,7 @@ int main(int argc, char* argv[])
 				std::cout << "A Instruction: " << parser.GetSymbol() << std::endl;
 				break;
 			case InstructionType::C_INSTRUCTION:
-				std::cout << "C Instruction: Dest = " << parser.GetDest() << " Comp = " << parser.GetComp() << " Jump = " << parser.GetDest() << std::endl;
+				std::cout << "C Instruction: Dest = " << parser.GetDest() << " Comp = " << parser.GetComp() << " Jump = " << parser.GetJump() << std::endl;
 				break;
 			case InstructionType::L_INSTRUCTION:
 				std::cout << "L Instruction: " << parser.GetSymbol() << std::endl;
