@@ -1,1 +1,91 @@
 #include "parser.hpp"
+
+Parser::Parser(std::string fileName) :
+	m_file(fileName),
+	m_currentInstruction(""),
+	m_currentInstructionType(InstructionType::INVALID_INSTRUCTION)
+{}
+
+bool Parser::HasMoreLines()
+{
+	char nextCharacter = m_file.peek();
+	return nextCharacter != std::char_traits<char>::eof();
+}
+
+void Parser::Advance()
+{
+	std::getline(m_file, m_currentInstruction);
+	CalcInstructionType();
+}
+
+InstructionType Parser::GetInstructionType()
+{
+	return m_currentInstructionType;
+}
+
+std::string Parser::GetSymbol()
+{
+	switch (m_currentInstructionType)
+	{
+	case InstructionType::A_INSTRUCTION:
+		return m_currentInstruction.substr(1);
+	case InstructionType::L_INSTRUCTION:
+		return m_currentInstruction.substr(1, m_currentInstruction.length() - 1);
+	default:
+		return "";
+	}
+}
+
+std::string Parser::GetDest()
+{
+	short endIndex = m_currentInstruction.find('=');
+	if (endIndex == std::string::npos) { return "null"; }
+
+	return m_currentInstruction.substr(0, endIndex);
+}
+
+std::string Parser::GetComp()
+{
+	short startIndex = m_currentInstruction.find('=');
+	startIndex++;
+
+	short endIndex = m_currentInstruction.find(';');
+	if (endIndex == std::string::npos) { endIndex = m_currentInstruction.length(); }
+	endIndex--;
+
+	short substringLength = (endIndex - startIndex) + 1;
+
+	return m_currentInstruction.substr(startIndex, substringLength);
+}
+
+std::string Parser::GetJump()
+{
+	short startIndex = m_currentInstruction.find(';');
+	if (startIndex == std::string::npos) { return "null"; }
+	startIndex++;
+
+	return m_currentInstruction.substr(startIndex);
+}
+
+void Parser::CalcInstructionType()
+{
+	if (m_currentInstruction == "")
+	{ 
+		m_currentInstructionType = InstructionType::INVALID_INSTRUCTION; 
+		return;
+	}
+
+	char firstCharacter = m_currentInstruction[0];
+	switch (firstCharacter)
+	{
+	case '@':
+		m_currentInstructionType = InstructionType::A_INSTRUCTION;
+		break;
+	case '(':
+		m_currentInstructionType = InstructionType::L_INSTRUCTION;
+		break;
+	default:
+		m_currentInstructionType = InstructionType::C_INSTRUCTION;
+		break;
+	}
+}

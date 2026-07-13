@@ -7,15 +7,18 @@ enum class InstructionType
 {
 	A_INSTRUCTION,
 	C_INSTRUCTION,
-	L_INSTRUCTION
+	L_INSTRUCTION,
+	INVALID_INSTRUCTION
 };
 
 class Parser final
 {
 private:
-	std::ofstream& m_file;
+	std::ifstream m_file;
+	std::string m_currentInstruction;
+	InstructionType m_currentInstructionType;
 public:
-	explicit Parser(std::ofstream& file);
+	explicit Parser(std::string fileName);
 	~Parser() = default;
 
 	Parser(const Parser& other) = delete;
@@ -30,4 +33,6 @@ public:
 	std::string GetDest();
 	std::string GetComp();
 	std::string GetJump();
+private:
+	void CalcInstructionType();
 };
