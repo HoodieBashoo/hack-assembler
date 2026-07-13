@@ -36,4 +36,5 @@ public:
 private:
 	void CalcInstructionType();
 	bool IsValidInstruction();
+	bool IsEmptyLine(const char* s);
 };

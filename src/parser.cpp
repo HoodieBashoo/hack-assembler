@@ -80,6 +80,13 @@ void Parser::CalcInstructionType()
 		return;
 	}
 
+	// Remove whitespace characters
+	m_currentInstruction.erase(
+		std::remove_if(m_currentInstruction.begin(), 
+			m_currentInstruction.end(), std::isspace), 
+		m_currentInstruction.end()
+	);
+
 	char firstCharacter = m_currentInstruction[0];
 	switch (firstCharacter)
 	{
@@ -97,8 +104,18 @@ void Parser::CalcInstructionType()
 
 bool Parser::IsValidInstruction()
 {
-	if (isspace(m_currentInstruction[0])) { return false; }
+	if (IsEmptyLine(&m_currentInstruction[0])) { return false; }
 	if (m_currentInstruction.find("//") != std::string::npos) { return false; }
 
+	return true;
+}
+
+bool Parser::IsEmptyLine(const char* s)
+{
+	while (*s) {
+		if (!isspace(*s))
+			return false;
+		s++;
+	}
 	return true;
 }
