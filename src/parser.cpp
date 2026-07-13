@@ -14,7 +14,12 @@ bool Parser::HasMoreLines()
 
 void Parser::Advance()
 {
-	std::getline(m_file, m_currentInstruction);
+	do 
+	{
+		std::getline(m_file, m_currentInstruction);
+	} 
+	while (!IsValidInstruction());
+
 	CalcInstructionType();
 }
 
@@ -88,4 +93,12 @@ void Parser::CalcInstructionType()
 		m_currentInstructionType = InstructionType::C_INSTRUCTION;
 		break;
 	}
+}
+
+bool Parser::IsValidInstruction()
+{
+	if (isspace(m_currentInstruction[0])) { return false; }
+	if (m_currentInstruction.find("//") != std::string::npos) { return false; }
+
+	return true;
 }

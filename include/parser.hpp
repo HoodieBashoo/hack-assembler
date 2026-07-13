@@ -35,4 +35,5 @@ public:
 	std::string GetJump();
 private:
 	void CalcInstructionType();
+	bool IsValidInstruction();
 };
