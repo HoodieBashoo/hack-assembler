@@ -28,7 +28,7 @@ InstructionType Parser::GetInstructionType()
 	return m_currentInstructionType;
 }
 
-std::string Parser::GetSymbol()
+std::string Parser::ParseSymbol()
 {
 	switch (m_currentInstructionType)
 	{
@@ -41,7 +41,7 @@ std::string Parser::GetSymbol()
 	}
 }
 
-std::string Parser::GetDest()
+std::string Parser::ParseDest()
 {
 	short endIndex = m_currentInstruction.find('=');
 	if (endIndex == std::string::npos) { return "null"; }
@@ -49,7 +49,7 @@ std::string Parser::GetDest()
 	return m_currentInstruction.substr(0, endIndex);
 }
 
-std::string Parser::GetComp()
+std::string Parser::ParseComp()
 {
 	short startIndex = m_currentInstruction.find('=');
 	startIndex++;
@@ -63,7 +63,7 @@ std::string Parser::GetComp()
 	return m_currentInstruction.substr(startIndex, substringLength);
 }
 
-std::string Parser::GetJump()
+std::string Parser::ParseJump()
 {
 	short startIndex = m_currentInstruction.find(';');
 	if (startIndex == std::string::npos) { return "null"; }

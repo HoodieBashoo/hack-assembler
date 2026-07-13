@@ -29,10 +29,10 @@ public:
 	bool HasMoreLines();
 	void Advance();
 	InstructionType GetInstructionType();
-	std::string GetSymbol();
-	std::string GetDest();
-	std::string GetComp();
-	std::string GetJump();
+	std::string ParseSymbol();
+	std::string ParseDest();
+	std::string ParseComp();
+	std::string ParseJump();
 private:
 	void CalcInstructionType();
 	bool IsValidInstruction();
