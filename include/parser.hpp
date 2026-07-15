@@ -28,6 +28,7 @@ public:
 
 	bool HasMoreLines();
 	void Advance();
+	void Reset();
 	InstructionType GetInstructionType() const;
 	std::string ParseSymbol() const;
 	std::string ParseDest() const;

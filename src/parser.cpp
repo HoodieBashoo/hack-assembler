@@ -23,6 +23,12 @@ void Parser::Advance()
 	CalcInstructionType();
 }
 
+void Parser::Reset()
+{
+	m_file.clear();
+	m_file.seekg(0);
+}
+
 InstructionType Parser::GetInstructionType() const
 {
 	return m_currentInstructionType;
